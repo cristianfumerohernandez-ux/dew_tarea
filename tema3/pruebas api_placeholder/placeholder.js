@@ -110,8 +110,14 @@ async function usersShow() {
     users.forEach(u => {
         const liUsuario = document.createElement('li')
         liUsuario.textContent = u.name
+        liUsuario.dataset.id = u.id
         olContenedor.appendChild(liUsuario)
     });
 }
 
 usersShow()
+
+olContenedor.addEventListener("click",async (e)=>{
+    if (e.target.dataset.id == )
+})
+    
