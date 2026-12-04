@@ -11,6 +11,8 @@ const pBody = document.getElementById("body")
 
 const olContenedor = document.getElementById("user-list")
 
+const listPosts = document.getElementById("post-list")
+
 async function obtenerUsuario(id) {
     try {
         const url = API_URL + "users/" + id;
@@ -115,9 +117,58 @@ async function usersShow() {
     });
 }
 
-usersShow()
 
-olContenedor.addEventListener("click",async (e)=>{
-    if (e.target.dataset.id == )
+
+async function getUserPosts(idUser) {
+    try{
+        const url = API_URL + "users/" + idUser + "/posts"
+        const respuesta = await fetch(url)
+
+        if(!respuesta.ok){
+
+
+        if (respuesta.status === 404) {
+                throw new Error(`404: El usuaris con ID ${id} no existe`);
+            }
+        if (respuesta.status === 500) {
+                throw new Error("500: Error interno en el servidor remoto");
+            }
+
+        }
+        const posts = await respuesta.json()
+        return posts;
+
+    }catch (error) {
+        console.error("Fallo al obtener el post:", error.message);
+        return{
+            name: "Error al cargar los articulos: " + error.message
+        }
+    }
+}
+
+function renderPost (post) {
+    const article = document.createElement('article')
+    const h2 = document.createElement('h2')
+    const p = document.createElement('p')
+    h2.textContent = post.title;
+    p.textContent = post.body;
+    article.append(h2,p);
+    return article
+}
+function postShow(posts){
+    listPosts.innerHTML ="";
+    posts.forEach(post=>{
+        listPosts.appendChild(renderPost(post))
+    })
+}
+
+
+olContenedor.addEventListener("click", async(e)=>{
+    if(e.target.tagName == "LI"){
+        listPosts.innerHTML = "Cargando articulos..."
+        const posts = await getUserPosts(e.target.dataset.id)
+        postShow(posts)
+    }
 })
     
+usersShow()
