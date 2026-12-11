@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tareas</title>
+    <script src="tareas.js" defer ></script>
+    <style>
+        .high {background-color: lightcoral;}
+        .medium {background-color: lightgoldenrodyellow;}
+        .low {background-color: lightgreen;}
+        .btnDelete{background-color: red; color:white;margin-top: 10px; margin: 2px;}
+    </style>
+</head>
+<body>
+    <form action="" id="form-create-task">
+        <p>
+            <label for="project">Proyecto</label>
+            <select name="project" id="project">
+                <option value="" selected disabled>Elige un Proyecto</option>
+            </select>
+        </p>
+        <p>
+            <label for="title" >Título</label>
+            <input type="text" id="title" name="titulo" required minlength="5" maxlength="120">
+        </p>
+        <p>
+            <label for="priority">Prioridad</label>
+            <select id="priority" required>
+                <option value="" selected disabled>Elige una opción</option>
+                <option value="low" class="low">Baja</option>
+                <option value="medium" class="medium">Media</option>
+                <option value="high" class="high">Alta</option>
+            </select>
+        </p>
+        <p>
+            <input type="checkbox" name="start-node" id="start-node">
+            <label for="start-node"> Nodo de inicio</label>
+        </p>
+        <p>
+            <button type="submit">Crear</button>
+        </p>
+    </form>
+    <h1>Tareas</h1>
+    <ul id="tasks-list"></ul>
+</body>
+</html>
